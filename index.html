@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1D2422" />
+    <link rel="icon" href="data:," />
+    <title>IjenSafe · Pemantauan Gas Kawah Ijen</title>
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var paramTheme = params.get('theme');
+          var theme = null;
+          if (paramTheme === 'light' || paramTheme === 'night') {
+            theme = paramTheme;
+            try {
+              window.localStorage.setItem('ijensafe-theme', theme);
+            } catch (e) {}
+          } else {
+            try {
+              var saved = window.localStorage.getItem('ijensafe-theme');
+              if (saved === 'light' || saved === 'night') {
+                theme = saved;
+              }
+            } catch (e) {}
+          }
+          if (!theme) {
+            var prefersDark =
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches;
+            theme = prefersDark ? 'night' : 'light';
+          }
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'night' ? '#0F1312' : '#1D2422');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
